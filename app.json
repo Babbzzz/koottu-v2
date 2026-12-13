@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Koottu v2",
+    "slug": "koottu-v2",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "koottu2",
+    "ios": { "supportsTablet": false, "bundleIdentifier": "app.koottu.v2", "infoPlist": { "ITSAppUsesNonExemptEncryption": false } },
+    "android": {
+      "package": "app.koottu.v2",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": { "favicon": "./assets/favicon.png", "name": "Koottu v2", "backgroundColor": "#FFFFFF" },
+    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#FFFFFF" },
+    "plugins": ["expo-font"]
+  }
+}
