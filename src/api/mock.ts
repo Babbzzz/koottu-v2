@@ -14,11 +14,11 @@ export const mockApi: KoottuApi = {
     const items = [
       ...EVENTS.filter((e) => e.cityId === city).map((e) => {
         const v = VENUES.find((x) => x.id === e.venueId)!;
-        return { kind: 'event' as const, id: e.id, title: e.title, subtitle: v.name, lat: v.lat, lng: v.lng, distanceKm: km(at, v) };
+        return { kind: 'event' as const, id: e.id, title: e.title, subtitle: v.name, photo: e.photo, lat: v.lat, lng: v.lng, distanceKm: km(at, v) };
       }),
       ...DEALS.map((d) => {
         const s = SHOPS.find((x) => x.id === d.shopId)!;
-        return { kind: 'deal' as const, id: d.id, title: d.badge + ' at ' + s.name, subtitle: d.title, lat: s.lat, lng: s.lng, distanceKm: km(at, s) };
+        return { kind: 'deal' as const, id: d.id, title: d.badge + ' at ' + s.name, subtitle: d.title, photo: s.photo, lat: s.lat, lng: s.lng, distanceKm: km(at, s) };
       }),
     ];
     return wait(items.filter((i) => i.distanceKm <= radiusKm).sort((a, b) => a.distanceKm - b.distanceKm));
