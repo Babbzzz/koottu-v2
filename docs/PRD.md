@@ -2,7 +2,7 @@
 
 Full version: Claude Doc "Koottu v2 PRD (for approval)", approved 13 Dec 2026.
 
-- **Four experiences:** Join (find and book, get matched), Host (create, pick a space, invite friends first), Explore (local shops with offers), and Nearby (swipe left: everything around you on a map and list).
+- **Four experiences:** Join (find and book, get matched), Host (create, pick a space, invite friends first), Explore (local shops with offers), and Nearby (to the left: swipe right or tap the map button; everything around you on a map and list).
 - **Event sources:** Koottu events (paid through Koottu, held by Razorpay Route until the event) and partner events (booked with their host; Koottu forms the group).
 - **Friends:** after a shared check-in, both agree. Hosts invite friends and past attendees first.
 - **Matching rounds:** host invites, then best fit (12 h), then the next 1.5x (6 h), then open to all. Fairness boost for anyone who missed out. Pods of 4 to 6 inside big events.

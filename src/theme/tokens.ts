@@ -27,6 +27,8 @@ export const C = {
   nightLine: '#6E6878',
   safety: '#C42F37',
   success: '#12784C',
+  successTint: '#E6F4EC',
+  map: '#ECE8E1',
   white: '#FFFFFF',
 } as const;
 
@@ -37,29 +39,35 @@ export const MODE: Record<Mode, { color: string; deep: string; tint: string; lab
   explore: { color: C.explore, deep: C.exploreDeep, tint: C.exploreTint, label: 'Explore', icon: 'pricetag' },
 };
 
-export const FONT_FAMILY = {
-  regular: 'BalooChettan2_400Regular',
+// Font pair (15 Dec): the phone's own font for everything people read, Baloo Chettan 2
+// only for small accents (tags, dates, subtitles, "By host").
+export const SYSTEM_FONT = Platform.select({ web: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', default: undefined });
+export const ACCENT_FONT = {
   medium: 'BalooChettan2_500Medium',
   semibold: 'BalooChettan2_600SemiBold',
   bold: 'BalooChettan2_700Bold',
-  heavy: 'BalooChettan2_800ExtraBold',
 } as const;
-export const FALLBACK = Platform.select({ web: ', system-ui, -apple-system, Roboto, sans-serif', default: '' });
+export const FALLBACK = Platform.select({ web: ', system-ui, sans-serif', default: '' });
 
+type Face = { size: number; line: number; weight: '400' | '500' | '600' | '700' | '800'; accent?: keyof typeof ACCENT_FONT; spacing?: number };
 export const TYPE = {
-  display: { size: 34, line: 40, w: 'heavy' },
-  title: { size: 26, line: 32, w: 'heavy' },
-  heading: { size: 20, line: 26, w: 'bold' },
-  subhead: { size: 17, line: 24, w: 'bold' },
-  body: { size: 16, line: 24, w: 'regular' },
-  label: { size: 15, line: 20, w: 'semibold' },
-  caption: { size: 14, line: 20, w: 'medium' }, // never smaller than 14
-} as const;
+  display: { size: 28, line: 34, weight: '800', spacing: -0.4 },
+  title: { size: 22, line: 28, weight: '700', spacing: -0.3 },
+  heading: { size: 17, line: 22, weight: '700', spacing: -0.2 },
+  subhead: { size: 15, line: 20, weight: '600' },
+  body: { size: 15, line: 22, weight: '400' },
+  label: { size: 15, line: 20, weight: '600' },
+  caption: { size: 14, line: 18, weight: '400' }, // never smaller than 14
+  // Baloo accents
+  tag: { size: 14, line: 18, weight: '600', accent: 'semibold' },
+  meta: { size: 14, line: 18, weight: '500', accent: 'medium' },
+  kicker: { size: 15, line: 20, weight: '700', accent: 'bold' },
+} as const satisfies Record<string, Face>;
 export type TypeStyle = keyof typeof TYPE;
 
 export const S = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40 } as const;
-export const R = { sm: 10, md: 16, lg: 24, xl: 32, pill: 999 } as const;
-export const SIZE = { tap: 44, button: 52, pin: 40 } as const;
+export const R = { xs: 8, sm: 12, md: 16, lg: 20, xl: 28, pill: 999 } as const;
+export const SIZE = { tap: 44, button: 52, chip: 36, pin: 36, thumb: 56, fab: 52 } as const;
 export const BORDER = { control: 2, card: 1.5, selected: 2 } as const;
 
 export const SHADOW = {

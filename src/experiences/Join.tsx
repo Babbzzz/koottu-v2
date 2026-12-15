@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { api, KEvent, Venue } from '../api';
 import { C, S } from '../theme/tokens';
 import { Chip, EventCard, T } from '../ui';
@@ -16,13 +16,18 @@ export function Join({ onOpen }: { onOpen: (e: KEvent) => void }) {
   useEffect(() => { api.listEvents('trivandrum').then(setEvents); api.listVenues('trivandrum').then(setVenues); }, []);
   const shown = useMemo(() => events.filter((e) => match(e, f)), [events, f]);
   return (
-    <ScrollView contentContainerStyle={{ padding: S[6], paddingBottom: 120, gap: S[4] }}>
-      <T v="title" accessibilityRole="header">Find something to do, and people to go with</T>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: S[2] }}>
+    <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
+      <View style={{ paddingHorizontal: S[5], paddingTop: S[2], gap: 2 }}>
+        <T v="meta" color={C.join}>Trivandrum · this week</T>
+        <T v="title" accessibilityRole="header">What's on</T>
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: S[2], paddingHorizontal: S[5], paddingVertical: S[3] }}>
         {FILTERS.map((x) => <Chip key={x} label={x} selected={x === f} onPress={() => setF(x)} />)}
       </ScrollView>
-      {shown.map((e) => <EventCard key={e.id} e={e} venue={venues.find((v) => v.id === e.venueId)} onPress={() => onOpen(e)} />)}
-      {events.length > 0 && shown.length === 0 ? <T color={C.ink3}>Nothing here yet. Try another filter.</T> : null}
+      <View style={{ paddingHorizontal: S[5], gap: S[6] }}>
+        {shown.map((e) => <EventCard key={e.id} e={e} venue={venues.find((v) => v.id === e.venueId)} onPress={() => onOpen(e)} />)}
+        {events.length > 0 && shown.length === 0 ? <T color={C.ink3}>Nothing here yet. Try another filter.</T> : null}
+      </View>
     </ScrollView>
   );
 }
