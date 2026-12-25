@@ -1,0 +1,48 @@
+# Android preview builds of Koottu v2 (app id app.koottu.v2, installs beside v1).
+# Every push to a feat/ or fix/ branch, or a manual run, builds an APK and publishes it as a
+# GitHub pre-release named after the version and commit. Pre-releases never become "latest".
+# The app runs on sample data (mock API); no Expo account or secrets are needed.
+name: Android preview
+on:
+  push:
+    branches: ['feat/**', 'fix/**', main]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npx tsc --noEmit -p .
+      - name: Generate the native Android project
+        run: npx expo prebuild --platform android --no-install --clean
+      - name: Build the APK (64-bit ARM phones)
+        working-directory: android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+      - name: Publish a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          sha=$(git rev-parse --short HEAD)
+          tag="v$v-$sha"
+          f="koottu-v2-$v-$sha.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$f"
+          printf 'Koottu v2 preview from %s (%s). Sample data only.\n\nInstall: open this page on your Android phone, tap %s, then open it. It installs as "Koottu v2", next to v1.\n' "${GITHUB_REF_NAME}" "$sha" "$f" > notes.md
+          gh release create "$tag" "$f" --target "$GITHUB_SHA" --title "Koottu v2 preview $v ($sha)" --notes-file notes.md --prerelease --latest=false
